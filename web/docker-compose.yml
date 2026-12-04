@@ -1,0 +1,43 @@
+# Despliegue autónomo: la app + su propia base PostgreSQL.
+#   1. Crear un archivo .env al lado de este con:  CAJONES_DB_PASSWORD=<clave larga, solo letras y números>
+#   2. docker compose up -d --build
+#   3. La app queda en http://<servidor>:${CAJONES_PUERTO:-3000}. En producción, poner delante un proxy
+#      inverso con HTTPS (la geolocalización del celular solo funciona con HTTPS) y dejar TRUST_PROXY=1
+#      para que el límite de intentos use la IP real del cliente.
+services:
+  cajones:
+    build: .
+    image: cajones-web:latest
+    restart: unless-stopped
+    ports:
+      - "${CAJONES_PUERTO:-3000}:3000"
+    environment:
+      DATABASE_URL: postgres://cajones:${CAJONES_DB_PASSWORD:?falta CAJONES_DB_PASSWORD}@cajones-db:5432/cajones
+      PORT: "3000"
+      NODE_ENV: production
+      ZONA_HORARIA: America/Argentina/Buenos_Aires
+      TRUST_PROXY: "${TRUST_PROXY:-1}"
+      PIN_FALLOS_MAX: "${PIN_FALLOS_MAX:-10}"
+      API_POR_MINUTO: "${API_POR_MINUTO:-300}"
+      REGISTROS_POR_MINUTO: "${REGISTROS_POR_MINUTO:-120}"
+    depends_on:
+      cajones-db:
+        condition: service_healthy
+
+  cajones-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cajones
+      POSTGRES_USER: cajones
+      POSTGRES_PASSWORD: ${CAJONES_DB_PASSWORD:?falta CAJONES_DB_PASSWORD}
+    volumes:
+      - cajones-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cajones -d cajones"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cajones-db:

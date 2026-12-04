@@ -1,0 +1,6 @@
+node_modules/
+.env
+# Datos reales (PIN y cajones): nunca al repo.
+datos/
+*.csv
+!seed/ejemplo_*.csv

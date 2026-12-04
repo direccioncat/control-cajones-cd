@@ -1,0 +1,5 @@
+.clasp.json
+.env
+node_modules/
+datos/
+.DS_Store

@@ -1,0 +1,4 @@
+id,base,circuito,direccion,lat,lng,horario,activo
+EJ-001,Base de Despliegue 1,A,Calle Ficticia 100,-34.6037,-58.3816,Lun a Vie 7 a 10,SI
+EJ-002,Base de Despliegue 1,B,Avenida Inventada 2500,-34.6050,-58.3900,Lun a Sáb 20 a 8,SI
+EJ-003,Base de Despliegue 7,A,Pasaje de Prueba 50,-34.6280,-58.4380,Todos los días 6 a 9,SI

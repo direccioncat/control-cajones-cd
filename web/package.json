@@ -1,0 +1,21 @@
+{
+  "name": "cajones-web",
+  "version": "1.0.0",
+  "description": "Control de cajones de carga y descarga — servicio web, port de la versión Apps Script",
+  "private": true,
+  "type": "module",
+  "main": "src/servidor.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/servidor.js",
+    "dev": "node --watch --env-file-if-exists=.env src/servidor.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "test": "node --test --test-concurrency=1 test/"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
+  }
+}
